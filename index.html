@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Список сокращений чисел в Roblox</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .search-box {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    #searchInput {
+      width: 100%;
+      max-width: 500px;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 1px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      color: #777;
+      font-style: italic;
+    }
+    .exponent {
+      font-family: monospace;
+      background: #eef;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Список сокращений больших чисел в Roblox-играх</h1>
+    
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Поиск по сокращению, названию или экспоненте (например: Sp, septillion, 24)" />
+    </div>
+
+    <table id="suffixTable">
+      <thead>
+        <tr>
+          <th>Сокращение</th>
+          <th>Название (англ.)</th>
+          <th>Научная нотация</th>
+          <th>Пример значения</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Данные будут вставлены JavaScript -->
+      </tbody>
+    </table>
+
+    <div id="noResults" class="no-results" style="display: none;">
+      Совпадений не найдено. Попробуйте изменить запрос.
+    </div>
+  </div>
+
+  <script>
+    // Полный список (на основе популярных модулей Roblox 2025–2026)
+const suffixes = [
+  // Базовые (до 10^60)
+  { abbr: "k",   name: "Thousand",          exp: 3,   example: "1.23k = 1 230" },
+  { abbr: "M",   name: "Million",           exp: 6,   example: "4.56M" },
+  { abbr: "B",   name: "Billion",           exp: 9,   example: "7.89B" },
+  { abbr: "T",   name: "Trillion",          exp: 12,  example: "1.2T" },
+  { abbr: "Qa",  name: "Quadrillion",       exp: 15,  example: "Qa / Qd" },
+  { abbr: "Qn",  name: "Quintillion",       exp: 18,  example: "Qn / Qi" },
+  { abbr: "Sx",  name: "Sextillion",        exp: 21,  example: "Sx / Si" },
+  { abbr: "Sp",  name: "Septillion",        exp: 24,  example: "Sp" },
+  { abbr: "Oc",  name: "Octillion",         exp: 27,  example: "Oc" },
+  { abbr: "No",  name: "Nonillion",         exp: 30,  example: "No / N" },
+  { abbr: "De",  name: "Decillion",         exp: 33,  example: "De / Dc" },
+  { abbr: "UDe", name: "Undecillion",       exp: 36,  example: "UDe / Ud" },
+  { abbr: "DDe", name: "Duodecillion",      exp: 39,  example: "DDe / DD" },
+  { abbr: "TDe", name: "Tredecillion",      exp: 42,  example: "TDe / Td" },
+  { abbr: "QdDe",name: "Quattuordecillion", exp: 45,  example: "QdDe / Qad" },
+  { abbr: "QnDe",name: "Quindecillion",     exp: 48,  example: "QnDe / Qid" },
+  { abbr: "SxDe",name: "Sexdecillion",      exp: 51,  example: "SxDe / Sxd" },
+  { abbr: "SpDe",name: "Septendecillion",   exp: 54,  example: "SpDe / Spd" },
+  { abbr: "OcDe",name: "Octodecillion",     exp: 57,  example: "OcDe / Ocd" },
+  { abbr: "NoDe",name: "Novemdecillion",    exp: 60,  example: "NoDe / Nod" },
+
+  // Vigintillion и выше (10^63 – 10^90+)
+  { abbr: "Vt",  name: "Vigintillion",      exp: 63 },
+  { abbr: "UVt", name: "Unvigintillion",    exp: 66 },
+  { abbr: "DVt", name: "Duovigintillion",   exp: 69 },
+  { abbr: "TVt", name: "Trevigintillion",   exp: 72 },
+  { abbr: "QdVt",name: "Quattuorvigintillion", exp: 75 },
+  { abbr: "QnVt",name: "Quinvigintillion",  exp: 78 },
+  { abbr: "SxVt",name: "Sexvigintillion",   exp: 81 },
+  { abbr: "SpVt",name: "Septemvigintillion",exp: 84 },
+  { abbr: "OcVt",name: "Octovigintillion",  exp: 87 },
+  { abbr: "NoVt",name: "Novemvigintillion", exp: 90 },
+
+  { abbr: "Tg",  name: "Trigintillion",     exp: 93 },
+  { abbr: "UTg", name: "Untrigintillion",   exp: 96 },
+  { abbr: "DTg", name: "Duotrigintillion",  exp: 99 },
+  // ... (аналогично продолжается до Ng = Nonagintillion ≈ 10^300)
+  { abbr: "Ng",  name: "Nonagintillion",    exp: 300 },
+
+  // Centillion и комбинации (10^303 и выше)
+  { abbr: "Ce",  name: "Centillion",        exp: 303 },
+  { abbr: "UCe", name: "Uncentillion",      exp: 306 },
+  { abbr: "DCe", name: "Duocentillion",     exp: 309 },
+  { abbr: "TCe", name: "Trecentillion",     exp: 312 },
+  // Далее по той же логике: QdCe (10^315), QnCe (10^318), ..., NoNgCe (10^600+)
+  // В реальных модулях (EternityNum) используются вложенные префиксы:
+  // VtCe, TgCe, qgCe, QgCe, sgCe, SgCe, OgCe, NgCe, Du, UDu, ... до MeHect (~10^3000+)
+
+  // Примечание: для экспонент > 303 часто применяют рекурсивные/вложенные префиксы
+  // (например, SpDeMiSiqgSx для очень больших значений), но в большинстве игр
+  // переходят на научную нотацию (1.23e456) после ~10^300–10^1000.
+];
+
+    const tableBody = document.getElementById("tableBody");
+    const searchInput = document.getElementById("searchInput");
+    const noResults = document.getElementById("noResults");
+
+    function renderTable(data) {
+      tableBody.innerHTML = "";
+      if (data.length === 0) {
+        noResults.style.display = "block";
+        return;
+      }
+      noResults.style.display = "none";
+
+      data.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><strong>${item.abbr}</strong></td>
+          <td>${item.name}</td>
+          <td><span class="exponent">10<sup>${item.exp}</sup></span></td>
+          <td>${item.example || `~${item.exp >= 3 ? (1).toFixed(2) + item.abbr : ""}`}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function filterTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = suffixes.filter(item =>
+        item.abbr.toLowerCase().includes(query) ||
+        item.name.toLowerCase().includes(query) ||
+        String(item.exp).includes(query)
+      );
+      renderTable(filtered);
+    }
+
+    // Начальная отрисовка
+    renderTable(suffixes);
+
+    // Поиск в реальном времени
+    searchInput.addEventListener("input", filterTable);
+  </script>
+
+</body>
+</html>
